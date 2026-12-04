@@ -4,6 +4,7 @@ import com.rinconsur.usuario.dto.CambiarEstadoRequest;
 import com.rinconsur.usuario.dto.CambiarRolRequest;
 import com.rinconsur.usuario.dto.CambiarContrasenaRequest;
 import com.rinconsur.usuario.dto.ActualizarPerfilRequest;
+import com.rinconsur.usuario.dto.RestablecerClaveAdminRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -139,6 +140,19 @@ public class UsuarioController {
         usuarioService.cambiarContrasena(id, datos);
     }
 
+    @Operation(summary = "Asignar una clave nueva a un usuario (Administrador)",
+            description = "Lo usa el Administrador desde Gestión de Usuarios. No pide la clave actual.")
+    @ApiResponse(responseCode = "204", description = "Clave asignada (sin contenido en la respuesta)")
+    @ApiResponse(responseCode = "400", description = "La clave nueva no cumple el formato")
+    @ApiResponse(responseCode = "404", description = "Usuario no encontrado")
+    @PutMapping("/{id}/contrasena/admin")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void restablecerContrasenaAdmin(
+            @Parameter(description = "Id del usuario", example = "2") @PathVariable Long id,
+            @RequestBody RestablecerClaveAdminRequest datos) {
+        usuarioService.restablecerContrasenaAdmin(id, datos);
+    }
+
     @Operation(summary = "Cambiar el rol de un usuario")
     @ApiResponse(responseCode = "200", description = "Rol actualizado")
     @ApiResponse(responseCode = "400", description = "No se indicó el rol o el rol no existe")
@@ -162,4 +176,4 @@ public class UsuarioController {
             @RequestBody CambiarEstadoRequest datos) {
         return usuarioService.cambiarEstado(id, datos);
     }
-}
+}

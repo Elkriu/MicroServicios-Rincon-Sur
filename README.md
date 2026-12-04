@@ -52,6 +52,7 @@ Todas las peticiones de la app pasan por el gateway (http://localhost:8080). El 
 - PUT /api/usuarios/{id}/estado
 - PUT /api/usuarios/{id}/rol
 - PUT /api/usuarios/{id}/contrasena
+- PUT /api/usuarios/{id}/contrasena/admin
 - POST /api/usuarios/recuperacion/solicitar
 - POST /api/usuarios/recuperacion/verificar
 - POST /api/usuarios/recuperacion/restablecer

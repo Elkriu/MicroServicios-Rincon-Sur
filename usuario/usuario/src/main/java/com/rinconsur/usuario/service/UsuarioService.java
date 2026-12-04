@@ -4,6 +4,7 @@ import com.rinconsur.usuario.dto.CambiarEstadoRequest;
 import com.rinconsur.usuario.dto.CambiarRolRequest;
 import com.rinconsur.usuario.dto.CambiarContrasenaRequest;
 import com.rinconsur.usuario.dto.ActualizarPerfilRequest;
+import com.rinconsur.usuario.dto.RestablecerClaveAdminRequest;
 import org.springframework.web.multipart.MultipartFile;
 import com.rinconsur.usuario.dto.LoginRequest;
 import com.rinconsur.usuario.dto.CrearUsuarioRequest;
@@ -120,9 +121,19 @@ public class UsuarioService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "La contraseña actual es incorrecta");
         }
         validarClave(datos.nueva());
+        if (datos.nueva().equals(datos.actual())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La nueva contraseña debe ser distinta a la actual");
+        }
 
         usuario.setContrasena(passwordEncoder.encode(datos.nueva()));
         usuarioRepository.save(usuario);
+    }
+
+    // El Administrador asigna una clave nueva a otro usuario sin conocer la actual.
+    public void restablecerContrasenaAdmin(Long id, RestablecerClaveAdminRequest datos) {
+        Usuario usuario = buscar(id);
+        validarClave(datos.nueva());
+        guardarContrasena(usuario, datos.nueva());
     }
 
 
@@ -243,4 +254,4 @@ public class UsuarioService {
         usuario.setContrasena(passwordEncoder.encode(nueva));
         usuarioRepository.save(usuario);
     }
-}
+}
