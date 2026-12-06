@@ -25,6 +25,7 @@ public class RecuperacionService {
 
     private final UsuarioService usuarioService;
     private final TokenRecuperacionRepository tokenRepository;
+    private final CorreoService correoService;
 
     @Value("${app.recuperacion.minutos}")
     private long minutosVigencia;
@@ -50,10 +51,11 @@ public class RecuperacionService {
                 .expira(LocalDateTime.now().plusMinutes(minutosVigencia))
                 .build());
 
-        // Todavía no se envía por correo: el código queda en la consola del servicio.
-        log.info("Código de recuperación para {}: {}", correo, codigo);
+        // Se envía por correo. Si falla, CorreoService responde 503 y la app muestra el mensaje.
+        correoService.enviarCodigoRecuperacion(correo, usuario.getNombre(), codigo, minutosVigencia);
+        log.info("Código de recuperación enviado para {}", correo);
 
-        return new CodigoResponse("Código generado. Vence en " + minutosVigencia + " minutos.",
+        return new CodigoResponse("Te enviamos un código a tu correo. Vence en " + minutosVigencia + " minutos.",
                 devolverCodigo ? codigo : null);
     }
 

@@ -34,6 +34,10 @@ class RecuperacionServiceTest {
     @Mock
     private TokenRecuperacionRepository tokenRepository;
 
+    // Simulado para que no se envíen correos reales durante las pruebas
+    @Mock
+    private CorreoService correoService;
+
     @InjectMocks
     private RecuperacionService recuperacionService;
 
